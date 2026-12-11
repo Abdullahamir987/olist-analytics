@@ -1,0 +1,1529 @@
+{
+  "name": "SM_Olist",
+  "id": "cf05312b-e766-4ea6-96a8-d9b702d04b23",
+  "compatibilityLevel": 1606,
+  "model": {
+    "culture": "en-US",
+    "dataAccessOptions": {
+      "legacyRedirects": true,
+      "returnErrorValuesAsNull": true
+    },
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "sourceQueryCulture": "en-US",
+    "tables": [
+      {
+        "name": "dim_reduction",
+        "lineageTag": "2f62ffbd-4539-43d2-9121-fcf4f6980966",
+        "sourceLineageTag": "[dbo].[dim_reduction]",
+        "columns": [
+          {
+            "name": "reduction_pct",
+            "dataType": "double",
+            "sourceColumn": "reduction_pct",
+            "lineageTag": "13a4901d-2f33-444c-b026-1edbbde87ad4",
+            "sourceLineageTag": "reduction_pct",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_reduction",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "dim_reduction",
+              "expressionSource": "DirectLake - Olist_Lakehouse",
+              "schemaName": "dbo"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_customer",
+        "lineageTag": "7045973a-c937-46a3-a958-cb9d5016806e",
+        "sourceLineageTag": "[dbo].[dim_customer]",
+        "columns": [
+          {
+            "name": "customer_id",
+            "dataType": "string",
+            "isHidden": true,
+            "isKey": true,
+            "sourceColumn": "customer_id",
+            "isAvailableInMdx": false,
+            "lineageTag": "ce51b8f6-3f4e-4d02-af01-2436a0f53b28",
+            "sourceLineageTag": "customer_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "customer_unique_id",
+            "dataType": "string",
+            "sourceColumn": "customer_unique_id",
+            "lineageTag": "de655769-bad3-4ac9-bf3b-3c7fed7e9e14",
+            "sourceLineageTag": "customer_unique_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "customer_city",
+            "dataType": "string",
+            "sourceColumn": "customer_city",
+            "lineageTag": "67020e30-eb70-4525-b4ca-66b335f2a9de",
+            "sourceLineageTag": "customer_city",
+            "dataCategory": "City",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "customer_state",
+            "dataType": "string",
+            "sourceColumn": "customer_state",
+            "lineageTag": "a489e3d4-3c9a-458f-a721-2b460756948c",
+            "sourceLineageTag": "customer_state",
+            "dataCategory": "StateOrProvince",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "region",
+            "dataType": "string",
+            "sourceColumn": "region",
+            "lineageTag": "5e8db321-d5a9-4c62-8ff2-e76aa6a8de2a",
+            "sourceLineageTag": "region",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_customer",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "dim_customer",
+              "expressionSource": "DirectLake - Olist_Lakehouse",
+              "schemaName": "dbo"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_date",
+        "lineageTag": "72bad14c-bf04-4e04-a3af-18269ab0354d",
+        "sourceLineageTag": "[dbo].[dim_date]",
+        "dataCategory": "Time",
+        "columns": [
+          {
+            "name": "date",
+            "dataType": "dateTime",
+            "isKey": true,
+            "sourceColumn": "date",
+            "formatString": "mm/dd/yyyy",
+            "lineageTag": "262d4b5c-1c56-4666-ac1c-26c55b5c6c06",
+            "sourceLineageTag": "date",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "year",
+            "dataType": "int64",
+            "sourceColumn": "year",
+            "formatString": "0",
+            "lineageTag": "50a8b86c-7c45-4744-b917-8915dc07b892",
+            "sourceLineageTag": "year",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "quarter",
+            "dataType": "string",
+            "sourceColumn": "quarter",
+            "lineageTag": "8763ff0b-b4a1-432c-9dbc-f4479521299a",
+            "sourceLineageTag": "quarter",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "month_number",
+            "dataType": "int64",
+            "sourceColumn": "month_number",
+            "formatString": "0",
+            "lineageTag": "4f6e92a0-1a13-4bdd-baff-ac10996704df",
+            "sourceLineageTag": "month_number",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "month_name",
+            "dataType": "string",
+            "sourceColumn": "month_name",
+            "sortByColumn": "month_number",
+            "lineageTag": "52810b61-0b48-4524-999c-ed8288d4bfe1",
+            "sourceLineageTag": "month_name",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "year_month",
+            "dataType": "string",
+            "sourceColumn": "year_month",
+            "lineageTag": "a3b9b227-66f2-48fe-add0-e2051fa1c6c5",
+            "sourceLineageTag": "year_month",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_date",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "dim_date",
+              "expressionSource": "DirectLake - Olist_Lakehouse",
+              "schemaName": "dbo"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_product",
+        "lineageTag": "aef1bce1-e84b-442e-b92d-aaf33c23c937",
+        "sourceLineageTag": "[dbo].[dim_product]",
+        "columns": [
+          {
+            "name": "product_id",
+            "dataType": "string",
+            "isHidden": true,
+            "isKey": true,
+            "sourceColumn": "product_id",
+            "isAvailableInMdx": false,
+            "lineageTag": "ec6ee7f6-0b16-4451-a553-1730fc2ddd99",
+            "sourceLineageTag": "product_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "category",
+            "dataType": "string",
+            "sourceColumn": "category",
+            "lineageTag": "520be014-2c48-4fa1-8c2e-96b08c89ff18",
+            "sourceLineageTag": "category",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "product_weight_g",
+            "dataType": "int64",
+            "sourceColumn": "product_weight_g",
+            "formatString": "0",
+            "lineageTag": "aa40372e-9b39-47e0-8a16-e6fb9e0c64b8",
+            "sourceLineageTag": "product_weight_g",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "product_photos_qty",
+            "dataType": "int64",
+            "sourceColumn": "product_photos_qty",
+            "formatString": "0",
+            "lineageTag": "258b9ccc-f101-4d74-9588-9d7e31add91b",
+            "sourceLineageTag": "product_photos_qty",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_product",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "dim_product",
+              "expressionSource": "DirectLake - Olist_Lakehouse",
+              "schemaName": "dbo"
+            }
+          }
+        ]
+      },
+      {
+        "name": "dim_seller",
+        "lineageTag": "07b7d07c-0915-470d-b801-c261aa79febc",
+        "sourceLineageTag": "[dbo].[dim_seller]",
+        "columns": [
+          {
+            "name": "seller_id",
+            "dataType": "string",
+            "isHidden": true,
+            "isKey": true,
+            "sourceColumn": "seller_id",
+            "isAvailableInMdx": false,
+            "lineageTag": "19ad89fa-4a47-4e67-a132-ef51538337e7",
+            "sourceLineageTag": "seller_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "seller_city",
+            "dataType": "string",
+            "sourceColumn": "seller_city",
+            "lineageTag": "fac38857-a2a7-445d-89b8-869a5166b298",
+            "sourceLineageTag": "seller_city",
+            "dataCategory": "City",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "seller_state",
+            "dataType": "string",
+            "sourceColumn": "seller_state",
+            "lineageTag": "becab878-8004-4428-b21d-26e4f826cf11",
+            "sourceLineageTag": "seller_state",
+            "dataCategory": "StateOrProvince",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "region",
+            "dataType": "string",
+            "sourceColumn": "region",
+            "lineageTag": "3561cbfd-a7bd-4f39-96ff-44de86c16fba",
+            "sourceLineageTag": "region",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "dim_seller",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "dim_seller",
+              "expressionSource": "DirectLake - Olist_Lakehouse",
+              "schemaName": "dbo"
+            }
+          }
+        ]
+      },
+      {
+        "name": "fact_order_items",
+        "lineageTag": "714ddc5b-b07d-4760-83dd-249a6db39916",
+        "sourceLineageTag": "[dbo].[fact_order_items]",
+        "columns": [
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "order_id",
+            "isAvailableInMdx": false,
+            "lineageTag": "11f07057-10ea-4da6-97de-97a4a321d9da",
+            "sourceLineageTag": "order_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "customer_id",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "customer_id",
+            "isAvailableInMdx": false,
+            "lineageTag": "f35d884d-a8b7-481a-a4f0-eea8b42ae508",
+            "sourceLineageTag": "customer_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "product_id",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "product_id",
+            "isAvailableInMdx": false,
+            "lineageTag": "34064fb0-ce8e-43ae-b0a2-6972dd38c28f",
+            "sourceLineageTag": "product_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "seller_id",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "seller_id",
+            "isAvailableInMdx": false,
+            "lineageTag": "ff6837c0-fd32-4fbb-98bc-d902fa549e71",
+            "sourceLineageTag": "seller_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "purchase_date",
+            "dataType": "dateTime",
+            "isHidden": true,
+            "sourceColumn": "purchase_date",
+            "formatString": "mm/dd/yyyy",
+            "isAvailableInMdx": false,
+            "lineageTag": "42347d62-11fa-4cd4-9aba-0eae71ecf4f0",
+            "sourceLineageTag": "purchase_date",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "order_status",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "order_status",
+            "isAvailableInMdx": false,
+            "lineageTag": "a1106438-9814-463f-a062-af122d8d3960",
+            "sourceLineageTag": "order_status",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "price",
+            "dataType": "double",
+            "isHidden": true,
+            "sourceColumn": "price",
+            "isAvailableInMdx": false,
+            "lineageTag": "31543a54-77ed-4579-b19b-0d7c59bc3b17",
+            "sourceLineageTag": "price",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_order_items",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "fact_order_items",
+              "expressionSource": "DirectLake - Olist_Lakehouse",
+              "schemaName": "dbo"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "GMV",
+            "expression": "CALCULATE(SUM(fact_order_items[price]), KEEPFILTERS(NOT fact_order_items[order_status] IN {\"canceled\",\"unavailable\"}))",
+            "formatString": "#,0.00",
+            "lineageTag": "484cab77-40a7-4d31-8ece-f57b0190048d",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "Valid Orders",
+            "expression": "CALCULATE(DISTINCTCOUNT(fact_order_items[order_id]), KEEPFILTERS(NOT fact_order_items[order_status] IN {\"canceled\",\"unavailable\"}))",
+            "formatString": "#,0",
+            "lineageTag": "565eb20a-dd9b-4806-ba79-7a118ce54362"
+          },
+          {
+            "name": "AOV",
+            "expression": "DIVIDE([GMV], [Valid Orders])",
+            "formatString": "#,0.00",
+            "lineageTag": "767a8693-da4a-4ae3-87b7-a9b1898d3c82",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "fact_orders",
+        "lineageTag": "9f566969-9687-4c9f-a5e5-7b788eddbe05",
+        "sourceLineageTag": "[dbo].[fact_orders]",
+        "columns": [
+          {
+            "name": "order_id",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "order_id",
+            "isAvailableInMdx": false,
+            "lineageTag": "27181f8f-d959-4d9e-8076-cd61e36ca59c",
+            "sourceLineageTag": "order_id",
+            "summarizeBy": "none",
+            "changedProperties": [
+              {
+                "property": "IsHidden"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "customer_id",
+            "dataType": "string",
+            "isHidden": true,
+            "sourceColumn": "customer_id",
+            "isAvailableInMdx": false,
+            "lineageTag": "0a0cdb0c-af58-4edc-bcd8-02a54ec470c2",
+            "sourceLineageTag": "customer_id",
+            "summarizeBy": "none",
+            "changedProperties": [
+              {
+                "property": "IsHidden"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "purchase_date",
+            "dataType": "dateTime",
+            "isHidden": true,
+            "sourceColumn": "purchase_date",
+            "formatString": "mm/dd/yyyy",
+            "isAvailableInMdx": false,
+            "lineageTag": "9fb1c68f-4f26-474d-9f2b-101b8d114cc7",
+            "sourceLineageTag": "purchase_date",
+            "summarizeBy": "none",
+            "changedProperties": [
+              {
+                "property": "IsHidden"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "is_delivered",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "is_delivered",
+            "formatString": "0",
+            "isAvailableInMdx": false,
+            "lineageTag": "de99ab03-4bd3-4bad-bfcd-da505eea7761",
+            "sourceLineageTag": "is_delivered",
+            "summarizeBy": "none",
+            "changedProperties": [
+              {
+                "property": "IsHidden"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "is_late",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "is_late",
+            "formatString": "0",
+            "isAvailableInMdx": false,
+            "lineageTag": "bfddab6e-fd0c-40da-8368-b422aa05c1e6",
+            "sourceLineageTag": "is_late",
+            "summarizeBy": "none",
+            "changedProperties": [
+              {
+                "property": "IsHidden"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "is_otif",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "is_otif",
+            "formatString": "0",
+            "isAvailableInMdx": false,
+            "lineageTag": "0ba32741-07e0-4ee9-85b6-faeb4c564972",
+            "sourceLineageTag": "is_otif",
+            "summarizeBy": "none",
+            "changedProperties": [
+              {
+                "property": "IsHidden"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "delivery_days",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "delivery_days",
+            "formatString": "0",
+            "isAvailableInMdx": false,
+            "lineageTag": "806d0a51-0d98-4433-b39b-fd9412a56661",
+            "sourceLineageTag": "delivery_days",
+            "summarizeBy": "none",
+            "changedProperties": [
+              {
+                "property": "IsHidden"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "review_score",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "review_score",
+            "formatString": "0",
+            "isAvailableInMdx": false,
+            "lineageTag": "9237e117-b91b-41a4-85af-b64651705fc6",
+            "sourceLineageTag": "review_score",
+            "summarizeBy": "none",
+            "changedProperties": [
+              {
+                "property": "IsHidden"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "delay_band",
+            "dataType": "string",
+            "sourceColumn": "delay_band",
+            "lineageTag": "b6e8fa02-a29d-4126-8c5e-6c1d59ccb1d8",
+            "sourceLineageTag": "delay_band",
+            "summarizeBy": "none",
+            "changedProperties": [
+              {
+                "property": "IsHidden"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "fact_orders",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "fact_orders",
+              "expressionSource": "DirectLake - Olist_Lakehouse",
+              "schemaName": "dbo"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Selected Reduction",
+            "expression": "SELECTEDVALUE(dim_reduction[reduction_pct], 0)",
+            "formatString": "#,0.0%;-#,0.0%;#,0.0%",
+            "lineageTag": "4bc77744-791d-4bd1-80f1-239fc61246b2",
+            "changedProperties": [
+              {
+                "property": "Name"
+              },
+              {
+                "property": "IsHidden"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "Reviews Late",
+            "expression": "CALCULATE(COUNT(fact_orders[review_score]), fact_orders[is_delivered] = 1, fact_orders[is_late] = 1)",
+            "formatString": "#,0",
+            "lineageTag": "05f51ab2-7dec-42f6-bb7b-7be341435ea1",
+            "changedProperties": [
+              {
+                "property": "Name"
+              }
+            ]
+          },
+          {
+            "name": "Reviews On Time",
+            "expression": "CALCULATE(COUNT(fact_orders[review_score]), fact_orders[is_delivered] = 1, fact_orders[is_late] = 0)",
+            "formatString": "#,0",
+            "lineageTag": "732609a5-c654-44a1-927f-64f7b0053988",
+            "changedProperties": [
+              {
+                "property": "Name"
+              }
+            ]
+          },
+          {
+            "name": "Score Late",
+            "expression": "CALCULATE(AVERAGE(fact_orders[review_score]), fact_orders[is_delivered] = 1, fact_orders[is_late] = 1)",
+            "formatString": "#,0.00",
+            "lineageTag": "52261dd4-14bc-49b4-9430-082273fc9b95",
+            "changedProperties": [
+              {
+                "property": "Name"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "Score On Time",
+            "expression": "CALCULATE(AVERAGE(fact_orders[review_score]), fact_orders[is_delivered] = 1, fact_orders[is_late] = 0)",
+            "formatString": "#,0.00",
+            "lineageTag": "4d1777b2-2440-406d-a943-753ddf7a872c",
+            "changedProperties": [
+              {
+                "property": "Name"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "Scenario Review",
+            "expression": "CALCULATE(AVERAGE(fact_orders[review_score]), fact_orders[is_delivered] = 1) + DIVIDE([Reviews Late] * [Selected Reduction] * ([Score On Time] - [Score Late]), [Reviews Late] + [Reviews On Time])",
+            "formatString": "#,0.00",
+            "lineageTag": "7a1db4b1-78fe-419f-8ecd-f2f43c5c5403",
+            "changedProperties": [
+              {
+                "property": "Name"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "Low Reviews Avoided",
+            "expression": "[Reviews Late] * [Selected Reduction] * (DIVIDE(CALCULATE([Reviews Late], fact_orders[review_score] <= 2), [Reviews Late]) - DIVIDE(CALCULATE([Reviews On Time], fact_orders[review_score] <= 2), [Reviews On Time]))",
+            "formatString": "#,0",
+            "lineageTag": "9d75c0d7-c5ed-495b-99dc-7a337c836a19",
+            "changedProperties": [
+              {
+                "property": "Name"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "Scenario Late %",
+            "expression": "[Late Delivery %] * (1 - [Selected Reduction])",
+            "formatString": "#,0.0%;-#,0.0%;#,0.0%",
+            "lineageTag": "3bc236d8-ad74-4afd-a0cc-caa48c375713",
+            "changedProperties": [
+              {
+                "property": "Name"
+              },
+              {
+                "property": "FormatString"
+              }
+            ]
+          },
+          {
+            "name": "Late Delivery %",
+            "expression": "DIVIDE(SUM(fact_orders[is_late]), [Delivered Orders])",
+            "formatString": "#,0.0%;-#,0.0%;#,0.0%",
+            "lineageTag": "c322a42a-c27f-41a5-8689-b54bafa88bae",
+            "changedProperties": [
+              {
+                "property": "Name"
+              },
+              {
+                "property": "FormatString"
+              }
+            ]
+          },
+          {
+            "name": "Seller Late %",
+            "expression": "CALCULATE([Late Delivery %], TREATAS(VALUES(fact_order_items[order_id]), fact_orders[order_id]))",
+            "formatString": "#,0.0%;-#,0.0%;#,0.0%",
+            "lineageTag": "d189ae10-48ea-4b38-b338-cf3dd57f42e5",
+            "changedProperties": [
+              {
+                "property": "Name"
+              },
+              {
+                "property": "FormatString"
+              }
+            ]
+          },
+          {
+            "name": "OTIF %",
+            "expression": "DIVIDE(SUM(fact_orders[is_otif]), [Delivered Orders])",
+            "formatString": "#,0.0%;-#,0.0%;#,0.0%",
+            "lineageTag": "05736a20-3f91-47c6-b95a-c2ed89a6f5ea",
+            "changedProperties": [
+              {
+                "property": "Name"
+              },
+              {
+                "property": "FormatString"
+              }
+            ]
+          },
+          {
+            "name": "Total Orders",
+            "expression": "COUNTROWS(fact_orders)",
+            "formatString": "#,0",
+            "lineageTag": "ea70b590-f8d0-4854-9561-79b82de52133"
+          },
+          {
+            "name": "Delivered Orders",
+            "expression": "SUM(fact_orders[is_delivered])",
+            "formatString": "#,0",
+            "lineageTag": "91b69032-3e79-4fca-82ad-bbd28bfcb040"
+          },
+          {
+            "name": "Avg Delivery Days",
+            "expression": "CALCULATE(AVERAGE(fact_orders[delivery_days]), fact_orders[is_delivered] = 1)",
+            "formatString": "#,0.00",
+            "lineageTag": "638ad815-faed-43f9-970f-94c6e807b802",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "Avg Review",
+            "expression": "AVERAGE(fact_orders[review_score])",
+            "formatString": "#,0.00",
+            "lineageTag": "24dbe734-dce8-4fdc-bd0c-25f96b15bf3b",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "NPS Proxy",
+            "expression": "DIVIDE(CALCULATE(COUNT(fact_orders[review_score]), fact_orders[review_score] = 5) - CALCULATE(COUNT(fact_orders[review_score]), fact_orders[review_score] <= 3), COUNT(fact_orders[review_score])) * 100",
+            "formatString": "#,0.00",
+            "lineageTag": "4f0cf2bf-d217-46a1-95bc-f407c3b743df",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "Unique Customers",
+            "expression": "CALCULATE(DISTINCTCOUNT(dim_customer[customer_unique_id]), fact_orders)",
+            "formatString": "#,0",
+            "lineageTag": "7aa1a66e-fbea-4dc8-9e07-a4191b051d89"
+          },
+          {
+            "name": "Repeat Customers",
+            "expression": "COUNTROWS(FILTER(VALUES(dim_customer[customer_unique_id]), CALCULATE(COUNTROWS(fact_orders)) > 1))",
+            "formatString": "#,0",
+            "lineageTag": "cce878f4-4128-4357-9427-aabcfccf8a24"
+          },
+          {
+            "name": "Repeat Rate %",
+            "expression": "DIVIDE([Repeat Customers], [Unique Customers])",
+            "formatString": "#,0.0%;-#,0.0%;#,0.0%",
+            "lineageTag": "2b11db9b-11d5-4294-aa6f-9daf9c3616a2",
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          }
+        ],
+        "changedProperties": [
+          {
+            "property": "IsHidden"
+          }
+        ]
+      },
+      {
+        "name": "cohort_retention",
+        "lineageTag": "ddfb9f3b-d32e-499d-ac77-4b9c556ea2d9",
+        "sourceLineageTag": "[dbo].[cohort_retention]",
+        "columns": [
+          {
+            "name": "cohort",
+            "dataType": "dateTime",
+            "sourceColumn": "cohort",
+            "formatString": "mm/dd/yyyy",
+            "lineageTag": "27d630c5-ce16-4d5b-8b66-ce5c69a21733",
+            "sourceLineageTag": "cohort",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "month_index",
+            "dataType": "int64",
+            "sourceColumn": "month_index",
+            "formatString": "0",
+            "lineageTag": "19ea8a66-33f7-45fd-a52c-173c81ac3989",
+            "sourceLineageTag": "month_index",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "cohort_size",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "cohort_size",
+            "formatString": "0",
+            "isAvailableInMdx": false,
+            "lineageTag": "1c8b0e49-5eb2-4bca-b5c9-78954b01f9b9",
+            "sourceLineageTag": "cohort_size",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "customers",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "customers",
+            "formatString": "0",
+            "isAvailableInMdx": false,
+            "lineageTag": "9954b74c-ed6c-4c6a-a72d-9e9b6f61fa6f",
+            "sourceLineageTag": "customers",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "cohort_month",
+            "dataType": "string",
+            "sourceColumn": "cohort_month",
+            "lineageTag": "31c15ba2-4f5a-4820-97f0-a5fccaced703",
+            "sourceLineageTag": "cohort_month",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "cohort_retention",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "cohort_retention",
+              "expressionSource": "DirectLake - Olist_Lakehouse",
+              "schemaName": "dbo"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Retention %",
+            "expression": "DIVIDE(SUM(cohort_retention[customers]), SUM(cohort_retention[cohort_size]))",
+            "formatString": "#,0.0%;-#,0.0%;#,0.0%",
+            "lineageTag": "3ce20659-f416-4167-a690-b50c12a913c7",
+            "changedProperties": [
+              {
+                "property": "Name"
+              },
+              {
+                "property": "FormatString"
+              }
+            ]
+          }
+        ]
+      },
+      {
+        "name": "seller_segments",
+        "lineageTag": "7cea7639-4d2c-4565-900b-6e9e44ba3a44",
+        "sourceLineageTag": "[dbo].[seller_segments]",
+        "columns": [
+          {
+            "name": "seller_id",
+            "dataType": "string",
+            "sourceColumn": "seller_id",
+            "lineageTag": "cf2e4099-317e-45de-8764-2e8a8fef9910",
+            "sourceLineageTag": "seller_id",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "orders",
+            "dataType": "int64",
+            "sourceColumn": "orders",
+            "formatString": "0",
+            "lineageTag": "67e6dc4e-d6de-4cd9-9d37-3965a5038230",
+            "sourceLineageTag": "orders",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "gmv",
+            "dataType": "double",
+            "isHidden": true,
+            "sourceColumn": "gmv",
+            "isAvailableInMdx": false,
+            "lineageTag": "76f5762f-8498-4a9e-853f-2ea93194b01f",
+            "sourceLineageTag": "gmv",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "delivered",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "delivered",
+            "formatString": "0",
+            "isAvailableInMdx": false,
+            "lineageTag": "8bf286e0-e3f8-4e7a-acd8-1d36aacc3c88",
+            "sourceLineageTag": "delivered",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "late_orders",
+            "dataType": "int64",
+            "isHidden": true,
+            "sourceColumn": "late_orders",
+            "formatString": "0",
+            "isAvailableInMdx": false,
+            "lineageTag": "a5879c88-c386-47ed-b8b7-2f5f5eeaabcc",
+            "sourceLineageTag": "late_orders",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          },
+          {
+            "name": "avg_review",
+            "dataType": "double",
+            "sourceColumn": "avg_review",
+            "lineageTag": "4bdb1cc8-f5ea-42f4-8988-3c880227d580",
+            "sourceLineageTag": "avg_review",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "late_rate",
+            "dataType": "double",
+            "sourceColumn": "late_rate",
+            "lineageTag": "b5df030a-5242-494b-b558-efdf160a166d",
+            "sourceLineageTag": "late_rate",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              },
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "segment",
+            "dataType": "string",
+            "sourceColumn": "segment",
+            "lineageTag": "705a6cae-1336-4198-8362-aef802a0fcd5",
+            "sourceLineageTag": "segment",
+            "summarizeBy": "none",
+            "annotations": [
+              {
+                "name": "SummarizationSetBy",
+                "value": "Automatic"
+              }
+            ]
+          }
+        ],
+        "partitions": [
+          {
+            "name": "seller_segments",
+            "mode": "directLake",
+            "source": {
+              "type": "entity",
+              "entityName": "seller_segments",
+              "expressionSource": "DirectLake - Olist_Lakehouse",
+              "schemaName": "dbo"
+            }
+          }
+        ],
+        "measures": [
+          {
+            "name": "Sellers",
+            "expression": "COUNTROWS(seller_segments)",
+            "formatString": "#,0",
+            "lineageTag": "4d6133f5-3211-4c14-bd18-17d0d2acb021",
+            "changedProperties": [
+              {
+                "property": "Name"
+              }
+            ]
+          },
+          {
+            "name": "Segment GMV",
+            "expression": "SUM(seller_segments[gmv])",
+            "formatString": "#,0.00",
+            "lineageTag": "f197a359-ef79-4c70-bb9d-fb0663395562",
+            "changedProperties": [
+              {
+                "property": "Name"
+              }
+            ],
+            "annotations": [
+              {
+                "name": "PBI_FormatHint",
+                "value": "{\"isGeneralNumber\":true}"
+              }
+            ]
+          },
+          {
+            "name": "Segment Late %",
+            "expression": "DIVIDE(SUM(seller_segments[late_orders]), SUM(seller_segments[delivered]))",
+            "formatString": "#,0.0%;-#,0.0%;#,0.0%",
+            "lineageTag": "943c4989-8d46-4612-b44b-e7b621061f3a",
+            "changedProperties": [
+              {
+                "property": "Name"
+              },
+              {
+                "property": "FormatString"
+              }
+            ]
+          }
+        ]
+      }
+    ],
+    "relationships": [
+      {
+        "name": "8f220995-ee1b-1b40-d86c-feb42469caa5",
+        "fromTable": "fact_orders",
+        "fromColumn": "customer_id",
+        "toTable": "dim_customer",
+        "toColumn": "customer_id"
+      },
+      {
+        "name": "278519cb-e41a-1196-a285-17fcfe001453",
+        "fromTable": "fact_orders",
+        "fromColumn": "purchase_date",
+        "toTable": "dim_date",
+        "toColumn": "date"
+      },
+      {
+        "name": "51b444d2-0349-ab7c-5dc4-09b4dffa9ec7",
+        "fromTable": "fact_order_items",
+        "fromColumn": "purchase_date",
+        "toTable": "dim_date",
+        "toColumn": "date"
+      },
+      {
+        "name": "cb449456-a878-21a0-288f-73d99f617b56",
+        "fromTable": "fact_order_items",
+        "fromColumn": "customer_id",
+        "toTable": "dim_customer",
+        "toColumn": "customer_id"
+      },
+      {
+        "name": "2836fbdc-6d06-486b-0d3b-42c2ba971122",
+        "fromTable": "fact_order_items",
+        "fromColumn": "product_id",
+        "toTable": "dim_product",
+        "toColumn": "product_id"
+      },
+      {
+        "name": "8df579a6-2f94-ad7d-d476-b4cb5a06037a",
+        "fromTable": "fact_order_items",
+        "fromColumn": "seller_id",
+        "toTable": "dim_seller",
+        "toColumn": "seller_id"
+      }
+    ],
+    "roles": [
+      {
+        "name": "North",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "dim_customer",
+            "filterExpression": "[region] = \"North\""
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_Id",
+            "value": "b20ef58153014e9998087762e0f0812b"
+          }
+        ]
+      },
+      {
+        "name": "Northeast",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "dim_customer",
+            "filterExpression": "[region] = \"Northeast\""
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_Id",
+            "value": "fe87b65ad8bc4ba68aed9545bac8fa41"
+          }
+        ]
+      },
+      {
+        "name": "Central-West",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "dim_customer",
+            "filterExpression": "[region] = \"Central-West\""
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_Id",
+            "value": "6eb9db9c77b64a7cb9d1041a841dbc8f"
+          }
+        ]
+      },
+      {
+        "name": "Southeast",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "dim_customer",
+            "filterExpression": "[region] = \"Southeast\""
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_Id",
+            "value": "01b1caaaa6f04f0da4feb331f02699e3"
+          }
+        ]
+      },
+      {
+        "name": "South",
+        "modelPermission": "read",
+        "tablePermissions": [
+          {
+            "name": "dim_customer",
+            "filterExpression": "[region] = \"South\""
+          }
+        ],
+        "annotations": [
+          {
+            "name": "PBI_Id",
+            "value": "67d78e996b2b4adca519f4c4705fe9b6"
+          }
+        ]
+      }
+    ],
+    "expressions": [
+      {
+        "name": "DirectLake - Olist_Lakehouse",
+        "kind": "m",
+        "expression": [
+          "let",
+          "    Source = AzureStorage.DataLake(\"https://onelake.dfs.fabric.microsoft.com/9b2852f6-80cd-4fe3-8b62-adfb0fa515f6/5082b459-4edd-432a-afe1-e04b3d077525\", [HierarchicalNavigation=true])",
+          "in",
+          "    Source"
+        ],
+        "lineageTag": "84753f50-2e4a-48af-92e6-e4d68610a831",
+        "annotations": [
+          {
+            "name": "PBI_IncludeFutureArtifacts",
+            "value": "False"
+          }
+        ]
+      }
+    ],
+    "annotations": [
+      {
+        "name": "__PBI_TimeIntelligenceEnabled",
+        "value": "1"
+      },
+      {
+        "name": "PBI_QueryOrder",
+        "value": "[\"DirectLake - Olist_Lakehouse\"]"
+      },
+      {
+        "name": "__LastRPTime",
+        "value": "134413654046788675"
+      },
+      {
+        "name": "PBI_ProTooling",
+        "value": "[\"DirectLakeOnOneLakeInWeb\",\"WebModelingEdit\",\"DaxQueryView_Desktop\"]"
+      },
+      {
+        "name": "BestPracticeAnalyzer_IgnoreRules",
+        "value": "{\"RuleIDs\":[]}"
+      },
+      {
+        "name": "BestPracticeAnalyzer_ExternalRuleFiles",
+        "value": "[\"https://raw.githubusercontent.com/microsoft/Analysis-Services/master/BestPracticeRules/BPARules.json\"]"
+      },
+      {
+        "name": "__TEdtr",
+        "value": "1"
+      },
+      {
+        "name": "TabularEditor_SerializeOptions",
+        "value": "{\"IgnoreInferredObjects\":true,\"IgnoreInferredProperties\":true,\"IgnoreTimestamps\":true,\"SplitMultilineStrings\":true,\"PrefixFilenames\":false,\"LocalTranslations\":false,\"LocalPerspectives\":false,\"SortArrays\":false,\"LocalRelationships\":false,\"Levels\":[\"Data Sources\",\"Functions\",\"Shared Expressions\",\"Perspectives\",\"Relationships\",\"Roles\",\"Tables\",\"Tables/Columns\",\"Tables/Hierarchies\",\"Tables/Measures\",\"Tables/Partitions\",\"Tables/Calculation Items\",\"Translations\"]}"
+      }
+    ]
+  }
+}
